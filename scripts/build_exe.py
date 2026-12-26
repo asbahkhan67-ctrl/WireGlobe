@@ -20,7 +20,7 @@ FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 def main() -> int:
     if not FRONTEND_DIST.exists():
-        print("[ERROR] frontend/dist missing. Run `cd frontend && npm run build` first.")
+        print("[ERROR] frontend/dist missing. Run `npm --prefix frontend run build` first.")
         return 1
 
     # 1. Generate custom high-DPI desktop icon

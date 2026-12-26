@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/asbahkhan67-ctrl/NetScope/actions/workflows/ci.yml"><img src="https://github.com/asbahkhan67-ctrl/NetScope/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/asbahkhan67-ctrl/WireGlobe/actions/workflows/ci.yml"><img src="https://github.com/asbahkhan67-ctrl/WireGlobe/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat" alt="Python 3.10+" />
   <img src="https://img.shields.io/badge/frontend-React%20%2B%20MapLibre-0284c7?style=flat" alt="React + MapLibre" />
   <img src="https://img.shields.io/badge/license-MIT-10b981?style=flat" alt="MIT License" />
@@ -36,8 +36,8 @@ WireGlobe runs locally and maps your machine's outbound TCP and UDP connections 
 **Requirements:** Python 3.10+ and Node.js 18+
 
 ```bash
-git clone https://github.com/asbahkhan67-ctrl/NetScope.git
-cd NetScope
+git clone https://github.com/asbahkhan67-ctrl/WireGlobe.git
+cd WireGlobe
 ```
 
 ### Windows

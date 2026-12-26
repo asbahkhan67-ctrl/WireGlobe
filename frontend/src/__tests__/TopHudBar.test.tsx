@@ -91,6 +91,8 @@ describe('TopHudBar — Global TCP/UDP Protocol Filter & VPN Indicator', () => {
       />,
     );
 
+    expect(screen.getByText('WireGlobe')).toBeInTheDocument();
+    expect(screen.getByAltText('WireGlobe')).toHaveAttribute('src', '/favicon.png');
     expect(screen.getByText('WARP')).toBeInTheDocument();
     const udpBtn = screen.getByRole('button', { name: /UDP\s*3/i });
     fireEvent.click(udpBtn);
