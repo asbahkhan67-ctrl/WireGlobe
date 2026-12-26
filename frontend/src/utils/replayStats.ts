@@ -1,4 +1,4 @@
-import type { BandwidthPoint } from '../hooks/useNetScope';
+import type { BandwidthPoint } from '../hooks/useWireGlobe';
 import type {
   AppPrivacySummary,
   CategoryType,

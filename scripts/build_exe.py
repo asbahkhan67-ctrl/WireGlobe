@@ -1,6 +1,6 @@
 """
-Build standalone NetScope.exe for Windows using PyInstaller.
-Bundles the Python backend + built React/MapLibre frontend into NetScope.exe,
+Build standalone WireGlobe.exe for Windows using PyInstaller.
+Bundles the Python backend + built React/MapLibre frontend into WireGlobe.exe,
 while reading the writable offline datasets & SQLite DB from the adjacent data/ folder.
 """
 
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST_OUT = ROOT / "build_exe_dist"
 WORK_DIR = ROOT / "build_exe_work"
-ICON_PATH = ROOT / "assets" / "netscope.ico"
+ICON_PATH = ROOT / "assets" / "wireglobe.ico"
 FRONTEND_DIST = ROOT / "frontend" / "dist"
 
 
@@ -36,7 +36,7 @@ def main() -> int:
         "--onefile",
         "--windowed",
         "--name",
-        "NetScope",
+        "WireGlobe",
         "--icon",
         str(ICON_PATH),
         "--distpath",
@@ -69,15 +69,15 @@ def main() -> int:
         "scapy.all",
         "--hidden-import",
         "psutil",
-        str(ROOT / "scripts" / "run_netscope.py"),
+        str(ROOT / "scripts" / "run_wireglobe.py"),
     ]
     print("Running PyInstaller...")
     proc = subprocess.run(cmd, cwd=str(ROOT))
     if proc.returncode != 0:
         return proc.returncode
 
-    built_exe = DIST_OUT / "NetScope.exe"
-    target_exe = ROOT / "NetScope.exe"
+    built_exe = DIST_OUT / "WireGlobe.exe"
+    target_exe = ROOT / "WireGlobe.exe"
     if built_exe.exists():
         shutil.copy2(built_exe, target_exe)
         size_mb = target_exe.stat().st_size / (1024 * 1024)
@@ -87,7 +87,7 @@ def main() -> int:
         shutil.rmtree(WORK_DIR, ignore_errors=True)
         return 0
 
-    print("[ERROR] NetScope.exe was not produced.")
+    print("[ERROR] WireGlobe.exe was not produced.")
     return 1
 
 

@@ -1,5 +1,5 @@
 """
-NetScope Offline Asset Bootstrapper
+WireGlobe Offline Asset Bootstrapper
 Downloads free, zero-API-key datasets into local data/ directory:
   1. DB-IP Lite City MMDB (CC BY 4.0)
   2. DB-IP Lite ASN MMDB (CC BY 4.0)
@@ -26,7 +26,7 @@ TRACKERS_DIR = DATA_DIR / "trackers"
 CABLES_DIR = DATA_DIR / "cables"
 
 HEADERS = {
-    "User-Agent": "NetScope/1.0 (Educational Network Visualizer; +https://localhost)"
+    "User-Agent": "WireGlobe/1.0 (Educational Network Visualizer; +https://localhost)"
 }
 
 
@@ -156,7 +156,7 @@ def fetch_cables(client: httpx.Client, force: bool = False) -> None:
 def main() -> int:
     force = "--force" in sys.argv
     ensure_dirs()
-    print("=== NetScope Offline Asset Bootstrapper ===")
+    print("=== WireGlobe Offline Asset Bootstrapper ===")
     with httpx.Client(headers=HEADERS) as client:
         fetch_dbip(client, force=force)
         fetch_trackers(client, force=force)

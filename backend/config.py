@@ -1,4 +1,4 @@
-"""Configuration and cross-platform path management for NetScope."""
+"""Configuration and cross-platform path management for WireGlobe."""
 
 from __future__ import annotations
 
@@ -39,11 +39,11 @@ FRONTEND_DIST_DIR = (
     if (BUNDLE_DIR / "frontend" / "dist").exists()
     else ROOT_DIR / "frontend" / "dist"
 )
-DB_PATH = DATA_DIR / "netscope.db"
+DB_PATH = DATA_DIR / "wireglobe.db"
 SETTINGS_PATH = DATA_DIR / "settings.json"
 
-DEFAULT_HOST = os.environ.get("NETSCOPE_HOST", "127.0.0.1")
-DEFAULT_PORT = int(os.environ.get("NETSCOPE_PORT", "8765"))
+DEFAULT_HOST = os.environ.get("WIREGLOBE_HOST") or os.environ.get("NETSCOPE_HOST", "127.0.0.1")
+DEFAULT_PORT = int(os.environ.get("WIREGLOBE_PORT") or os.environ.get("NETSCOPE_PORT", "8765"))
 
 DEFAULT_SETTINGS: dict[str, Any] = {
     "home": {

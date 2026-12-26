@@ -1,5 +1,5 @@
 """
-Comprehensive automated verification suite for NetScope:
+Comprehensive automated verification suite for WireGlobe:
   1. BU-welded SubmarineCableRouter accuracy across multiple global origins
   2. Real-time Anycast Edge, rDNS IATA extraction, Speed-of-Light RTT physics & Satellite ISP detection
   3. Traceroute private-hop zig-zag prevention & hostname/anycast hop correction
@@ -56,7 +56,7 @@ from backend.enrichment.satellites import (
     propagate_gp_element,
 )
 from backend.models import ConnectionFlow, HomeLocation, TracerouteResult
-from backend.storage.database import NetScopeDatabase
+from backend.storage.database import WireGlobeDatabase
 
 
 def test_submarine_cable_router() -> None:
@@ -646,7 +646,7 @@ async def test_security_and_sqlite_regressions() -> None:
 
     # [P2-3 & P2-5] SQLite home_country persistence + atomic cascade deletion of snapshots AND traceroutes
     with tempfile.TemporaryDirectory() as tmpd:
-        tmp_db = NetScopeDatabase(Path(tmpd) / "test_netscope.db")
+        tmp_db = WireGlobeDatabase(Path(tmpd) / "test_wireglobe.db")
         await tmp_db.initialize()
         try:
             home = HomeLocation(city="Mianwali", country="Pakistan", country_code="PK", lat=32.5839, lng=71.5370)

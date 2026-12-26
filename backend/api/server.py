@@ -29,7 +29,7 @@ from backend.config import DEFAULT_HOST, DEFAULT_PORT, FRONTEND_DIST_DIR, get_pl
 from backend.enrichment.geoip import geocode_search, reverse_geocode
 from backend.enrichment.phone_gps import PhoneGpsSyncManager, build_phone_gps_html
 from backend.models import HomeLocation
-from backend.storage.database import NetScopeDatabase
+from backend.storage.database import WireGlobeDatabase
 from backend.storage.demo_data import seed_demo_replay_session
 
 _LOCAL_ORIGIN_RE = re.compile(
@@ -111,7 +111,7 @@ class CableRoutesRequest(BaseModel):
 
 
 manager = CaptureManager(lazy=True)
-database = NetScopeDatabase()
+database = WireGlobeDatabase()
 phone_gps_sync = PhoneGpsSyncManager()
 
 
@@ -141,7 +141,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(
-    title="NetScope — See Your Internet",
+    title="WireGlobe — See Your Internet",
     version="1.0.0",
     lifespan=lifespan,
 )

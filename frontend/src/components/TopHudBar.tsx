@@ -2,7 +2,6 @@ import {
   Activity,
   AlertTriangle,
   Filter,
-  Globe2,
   MapPin,
   PlayCircle,
   Search,
@@ -12,7 +11,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import type { BandwidthPoint } from '../hooks/useNetScope';
+import type { BandwidthPoint } from '../hooks/useWireGlobe';
 import type {
   CategoryType,
   EngineStatus,
@@ -153,13 +152,15 @@ export function TopHudBar({
       {/* Left Brand + Live Telemetry Pill */}
       <div className="pointer-events-auto hud-glass rounded-2xl px-3 py-1.5 flex items-center gap-3 shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-xl bg-gradient-to-br from-sky-500/30 to-emerald-500/20 border border-sky-400/35 flex items-center justify-center shadow-inner">
-            <Globe2 className="w-4 h-4 text-sky-300" />
-          </div>
+          <img
+            src="/favicon.png"
+            alt="WireGlobe"
+            className="w-7 h-7 rounded-lg shadow-md border border-sky-400/25 object-cover"
+          />
           <div>
             <div className="flex items-center gap-1.5">
               <span className="font-display font-bold tracking-tight text-[13px] text-white">
-                NetScope
+                WireGlobe
               </span>
               <span
                 className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[9px] font-semibold border ${modeBadgeClass}`}

@@ -1,4 +1,4 @@
-"""Convenience cross-platform launcher for NetScope."""
+"""Convenience cross-platform launcher for WireGlobe."""
 
 from __future__ import annotations
 

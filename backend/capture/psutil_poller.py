@@ -35,8 +35,8 @@ _SELF_PID_CACHE: tuple[set[int], float] = ({os.getpid()}, 0.0)
 
 def get_self_pid_tree(force: bool = False) -> set[int]:
     """
-    Return NetScope's own PID plus all live descendant child PIDs (e.g., pywebview WebView2
-    `msedgewebview2.exe` / Linux WebKit renderers) so NetScope never self-tracks its own
+    Return WireGlobe's own PID plus all live descendant child PIDs (e.g., pywebview WebView2
+    `msedgewebview2.exe` / Linux WebKit renderers) so WireGlobe never self-tracks its own
     map-tile downloads or probes. Cached for 3 seconds.
     """
     global _SELF_PID_CACHE

@@ -59,8 +59,8 @@ _IP_SUCCESS = 0
 _IP_TTL_EXPIRED_TRANSIT = 11013
 
 # Separate bounded pools so slow PTR lookups NEVER starve ICMP probe workers
-_ICMP_EXECUTOR = ThreadPoolExecutor(max_workers=22, thread_name_prefix="netscope-icmp")
-_RDNS_EXECUTOR = ThreadPoolExecutor(max_workers=12, thread_name_prefix="netscope-rdns")
+_ICMP_EXECUTOR = ThreadPoolExecutor(max_workers=22, thread_name_prefix="wireglobe-icmp")
+_RDNS_EXECUTOR = ThreadPoolExecutor(max_workers=12, thread_name_prefix="wireglobe-rdns")
 
 _IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 _IPV6_RE = re.compile(r"\b(?:[0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}\b")
@@ -301,7 +301,7 @@ def _probe_win32_v4_ttl(dst_addr: int, target_ip: str, ttl: int, timeout_ms: int
         return RawHopProbe(ttl=ttl)
     try:
         opt = _IP_OPTION_INFORMATION(ttl, 0, 0, 0, None)
-        payload = b"NetScopeHopProbe"
+        payload = b"WireGlobeHopPrb4"
         buf = ctypes.create_string_buffer(256)
         t0 = time.perf_counter()
         rc = _IPHLP.IcmpSendEcho(
@@ -341,7 +341,7 @@ def _probe_win32_v6_ttl(dst_bytes: bytes, target_ip: str, ttl: int, timeout_ms: 
         dst.sin6_family = socket.AF_INET6
         dst.sin6_addr = (ctypes.c_ubyte * 16).from_buffer_copy(dst_bytes)
         opt = _IP_OPTION_INFORMATION(ttl, 0, 0, 0, None)
-        payload = b"NetScopeHopPrbV6"
+        payload = b"WireGlobeHopPrb6"
         buf = ctypes.create_string_buffer(512)
         t0 = time.perf_counter()
         rc = _IPHLP.Icmp6SendEcho2(

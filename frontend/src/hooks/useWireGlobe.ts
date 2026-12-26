@@ -43,7 +43,7 @@ export interface BandwidthPoint {
   bpsOut: number;
 }
 
-export function useNetScope() {
+export function useWireGlobe() {
   const [connected, setConnected] = useState(false);
   const [status, setStatus] = useState<EngineStatus | null>(null);
   const [home, setHome] = useState<HomeLocation>(DEFAULT_HOME);

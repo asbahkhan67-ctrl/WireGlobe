@@ -356,7 +356,7 @@ class SatelliteTracker:
             async with httpx.AsyncClient(timeout=22.0, follow_redirects=True) as client:
                 async def _fetch_one(constellation: str, url: str, limit: int) -> tuple[str, list[dict[str, Any]]]:
                     try:
-                        resp = await client.get(url, headers={"User-Agent": "NetScope/1.0"})
+                        resp = await client.get(url, headers={"User-Agent": "WireGlobe/1.0"})
                         if resp.status_code == 200:
                             data = resp.json()
                             if isinstance(data, list) and data:

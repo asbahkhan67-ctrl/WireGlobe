@@ -1,28 +1,38 @@
 # Python
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
 
-# Node / Frontend build artifacts
+# Node / Frontend
 frontend/node_modules/
 frontend/dist/
-frontend/tsconfig.tsbuildinfo
+frontend/.vite/
+frontend/.vitest/
+frontend/coverage/
+frontend/*.tsbuildinfo
 
-# Local runtime data, user settings, recordings & large downloaded GeoIP DBs
-# (Re-downloaded locally via `python scripts/fetch_assets.py`)
+# Local runtime data, user settings, recordings & downloaded datasets
 data/
 .env
+.env.*
+*.log
 
-# Compiled executable & PyInstaller scratch output
-# (Rebuilt locally via `python scripts/build_exe.py`)
+# Compiled executable & PyInstaller build artifacts
+WireGlobe.exe
 NetScope.exe
 build_exe_dist/
 build_exe_work/
 *.spec
 
-# OS / Editor
+# OS & Editors
 .DS_Store
 Thumbs.db
 .vscode/
+.idea/

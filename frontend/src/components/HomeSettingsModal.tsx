@@ -300,7 +300,7 @@ export function HomeSettingsModal({
       } else {
         setPcapBanner({
           ok: false,
-          text: 'Could not reach local NetScope backend to re-check capture status.',
+          text: 'Could not reach local WireGlobe backend to re-check capture status.',
         });
       }
     } finally {
@@ -801,7 +801,7 @@ export function HomeSettingsModal({
                   <strong className="text-sky-300">
                     Optional Live UDP Mode (Zero Npcap / Zero Drivers):
                   </strong>{' '}
-                  NetScope starts safely as a normal non-Admin app. To also see live UDP game
+                  WireGlobe starts safely as a normal non-Admin app. To also see live UDP game
                   servers (League of Legends, Rise of Kingdoms, VALORANT, CS2) and YouTube QUIC
                   (UDP/443), enable your OS&apos;s built-in{' '}
                   <strong>
@@ -809,7 +809,7 @@ export function HomeSettingsModal({
                       ? 'Linux Kernel AF_PACKET'
                       : 'Windows Kernel-Network ETW'}
                   </strong>{' '}
-                  monitor — zero third-party drivers installed, stops automatically when NetScope
+                  monitor — zero third-party drivers installed, stops automatically when WireGlobe
                   closes, and only reads metadata headers (PID, IP, port, bytes).
                 </div>
 
@@ -906,7 +906,7 @@ export function HomeSettingsModal({
             <div className="flex items-start gap-2.5">
               <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
               <div>
-                <strong>Privacy-First Design:</strong> NetScope runs 100% locally and only inspects
+                <strong>Privacy-First Design:</strong> WireGlobe runs 100% locally and only inspects
                 connection headers (IP, port, protocol, DNS/TLS SNI hostname). Private messages,
                 passwords, and file contents are never read, decrypted, or uploaded.
               </div>

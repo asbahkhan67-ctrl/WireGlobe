@@ -1,5 +1,5 @@
 """
-NetScope Desktop Application Entrypoint.
+WireGlobe Desktop Application Entrypoint.
 Runs the embedded FastAPI local server and opens:
   - Default: Native cross-platform desktop window via pywebview (Windows WebView2 / Linux WebKit)
   - --browser: Launches in the user's default web browser
@@ -75,7 +75,7 @@ def wait_for_server(url: str, timeout: float = 15.0) -> bool:
 def main() -> int:
     _ensure_safe_stdio()
 
-    parser = argparse.ArgumentParser(description="NetScope — See Your Internet")
+    parser = argparse.ArgumentParser(description="WireGlobe — See Your Internet")
     parser.add_argument("--host", default=DEFAULT_HOST, help="Bind host (default 127.0.0.1)")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="Bind port (default 8765)")
     parser.add_argument(
@@ -114,7 +114,7 @@ def main() -> int:
         )
         server = uvicorn.Server(server_config)
         fastapi_app.state.uvicorn_server = server
-        print(f"NetScope Backend running at {url}")
+        print(f"WireGlobe Backend running at {url}")
         server.run()
         return 0
 
@@ -134,15 +134,15 @@ def main() -> int:
     fastapi_app.state.uvicorn_server = server
     fastapi_app.state.launch_browser = bool(args.browser)
     fastapi_app.state.launch_server_only = False
-    server_thread = threading.Thread(target=server.run, name="netscope-uvicorn", daemon=True)
+    server_thread = threading.Thread(target=server.run, name="wireglobe-uvicorn", daemon=True)
     server_thread.start()
 
     if not wait_for_server(url):
-        print(f"[ERROR] NetScope backend failed to start at {url}", file=sys.stderr)
+        print(f"[ERROR] WireGlobe backend failed to start at {url}", file=sys.stderr)
         return 1
 
     if args.browser:
-        print(f"NetScope running at {url} — opening browser...")
+        print(f"WireGlobe running at {url} — opening browser...")
         webbrowser.open(url)
         try:
             while server_thread.is_alive():
@@ -154,9 +154,9 @@ def main() -> int:
     try:
         import webview
 
-        print(f"Launching NetScope Desktop Window ({url})...")
+        print(f"Launching WireGlobe Desktop Window ({url})...")
         win = webview.create_window(
-            title="NetScope — See Your Internet",
+            title="WireGlobe — See Your Internet",
             url=url,
             width=1440,
             height=900,
@@ -166,7 +166,7 @@ def main() -> int:
         )
 
         def _configure_webview2_permissions() -> None:
-            """Grant loopback Geolocation permission inside Windows pywebview WebView2 (NetScope.exe)."""
+            """Grant loopback Geolocation permission inside Windows pywebview WebView2 (WireGlobe.exe)."""
             try:
                 from webview.platforms import edgechromium  # type: ignore
 

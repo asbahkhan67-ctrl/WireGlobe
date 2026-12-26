@@ -1,1 +1,1 @@
-"""NetScope Backend Package."""
+"""WireGlobe Backend Package."""

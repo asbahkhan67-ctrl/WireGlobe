@@ -32,4 +32,4 @@ if [ ! -f "frontend/dist/index.html" ]; then
   npm --prefix frontend run build
 fi
 
-exec .venv/bin/python scripts/run_netscope.py "$@"
+exec .venv/bin/python scripts/run_wireglobe.py "$@"

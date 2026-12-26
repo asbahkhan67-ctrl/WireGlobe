@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title NetScope - See Your Internet
+title WireGlobe - See Your Internet
 cd /d "%~dp0"
 
 if not exist ".venv\Scripts\python.exe" (
@@ -68,4 +68,4 @@ if not exist "frontend\dist\index.html" (
     )
 )
 
-".venv\Scripts\python.exe" scripts\run_netscope.py %*
+".venv\Scripts\python.exe" scripts\run_wireglobe.py %*

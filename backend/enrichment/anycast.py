@@ -680,7 +680,7 @@ async def probe_edge_pop_header(
                 try:
                     resp = await client.get(
                         url,
-                        headers={"Host": "www.cloudflare.com", "User-Agent": "NetScope/1.0"},
+                        headers={"Host": "www.cloudflare.com", "User-Agent": "WireGlobe/1.0"},
                     )
                     hit = _extract_pop_from_headers(resp.headers, resp.text)
                     if hit:
@@ -693,21 +693,21 @@ async def probe_edge_pop_header(
             host_hdr = (
                 domain
                 if (is_tls_port and domain and "." in domain)
-                else "netscope-edge-check.invalid"
+                else "wireglobe-edge-check.invalid"
             )
             try:
                 resp = await client.head(
                     url,
-                    headers={"Host": host_hdr, "User-Agent": "NetScope/1.0"},
+                    headers={"Host": host_hdr, "User-Agent": "WireGlobe/1.0"},
                 )
                 hit = _extract_pop_from_headers(resp.headers)
                 if hit:
                     return hit
                 # Fastly Varnish emits X-Served-By on unconfigured Host headers when customer VCL strips it
-                if provider == "Fastly" and host_hdr != "netscope-edge-check.invalid":
+                if provider == "Fastly" and host_hdr != "wireglobe-edge-check.invalid":
                     resp2 = await client.head(
                         url,
-                        headers={"Host": "netscope-edge-check.invalid", "User-Agent": "NetScope/1.0"},
+                        headers={"Host": "wireglobe-edge-check.invalid", "User-Agent": "WireGlobe/1.0"},
                     )
                     hit2 = _extract_pop_from_headers(resp2.headers)
                     if hit2:
@@ -810,7 +810,7 @@ async def probe_cloudflare_edge() -> dict[str, str]:
         async with httpx.AsyncClient(timeout=4.5) as client:
             resp = await client.get(
                 "https://1.1.1.1/cdn-cgi/trace",
-                headers={"User-Agent": "NetScope/1.0"},
+                headers={"User-Agent": "WireGlobe/1.0"},
             )
             if resp.status_code == 200:
                 for line in resp.text.splitlines():

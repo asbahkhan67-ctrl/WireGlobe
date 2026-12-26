@@ -433,7 +433,7 @@ async def resolve_maps_short_url(text: str) -> Optional[tuple[float, float, str]
         if host not in _ALLOWED_MAPS_HOSTS:
             return None
         async with httpx.AsyncClient(timeout=6.0, follow_redirects=True) as client:
-            resp = await client.get(raw, headers={"User-Agent": "Mozilla/5.0 NetScope/1.0"})
+            resp = await client.get(raw, headers={"User-Agent": "Mozilla/5.0 WireGlobe/1.0"})
             hit = parse_location_string(str(resp.url))
             if hit:
                 return (hit[0], hit[1], "Google Maps Share Link")
@@ -488,7 +488,7 @@ async def geocode_search(query: str, limit: int = 8) -> list[dict[str, Any]]:
                     "limit": str(min(limit, 8)),
                     "accept-language": "en",
                 },
-                headers={"User-Agent": "NetScope-Desktop/1.0 (Computer Networks Visualizer)"},
+                headers={"User-Agent": "WireGlobe-Desktop/1.0 (Computer Networks Visualizer)"},
             )
             if resp.status_code == 200:
                 for item in resp.json() or []:
@@ -538,7 +538,7 @@ async def geocode_search(query: str, limit: int = 8) -> list[dict[str, Any]]:
                 resp = await client.get(
                     "https://geocoding-api.open-meteo.com/v1/search",
                     params={"name": q, "count": limit, "language": "en", "format": "json"},
-                    headers={"User-Agent": "NetScope/1.0"},
+                    headers={"User-Agent": "WireGlobe/1.0"},
                 )
                 if resp.status_code == 200:
                     data = resp.json()
@@ -584,7 +584,7 @@ async def reverse_geocode(lat: float, lng: float) -> dict[str, Any]:
             resp = await client.get(
                 "https://nominatim.openstreetmap.org/reverse",
                 params={"lat": round(lat, 5), "lon": round(lng, 5), "format": "jsonv2", "accept-language": "en"},
-                headers={"User-Agent": "NetScope-Desktop/1.0 (Computer Networks Visualizer)"},
+                headers={"User-Agent": "WireGlobe-Desktop/1.0 (Computer Networks Visualizer)"},
             )
             if resp.status_code == 200:
                 data = resp.json()
@@ -654,7 +654,7 @@ async def detect_home_location(
         async with httpx.AsyncClient(timeout=5.5) as client:
             # Provider 1: ipwho.is (HTTPS, supports IPv4 & IPv6, returns ISP + ASN)
             try:
-                resp = await client.get("https://ipwho.is/", headers={"User-Agent": "NetScope/1.0"})
+                resp = await client.get("https://ipwho.is/", headers={"User-Agent": "WireGlobe/1.0"})
                 if resp.status_code == 200:
                     data = resp.json()
                     if data.get("success", True) and data.get("latitude") is not None:
@@ -677,7 +677,7 @@ async def detect_home_location(
                 try:
                     resp2 = await client.get(
                         "https://ipapi.co/json/",
-                        headers={"User-Agent": "NetScope/1.0"},
+                        headers={"User-Agent": "WireGlobe/1.0"},
                     )
                     if resp2.status_code == 200:
                         d2 = resp2.json()
@@ -1037,7 +1037,7 @@ async def geolocate_via_wifi_bssids(
                     resp = await client.post(
                         url,
                         json=payload,
-                        headers={"User-Agent": "NetScope/1.0 (Desktop Network Visualizer)"},
+                        headers={"User-Agent": "WireGlobe/1.0 (Desktop Network Visualizer)"},
                     )
                     if resp.status_code != 200:
                         continue

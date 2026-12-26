@@ -76,7 +76,7 @@ def test_phone_gps_sync_endpoints_and_token_security():
 
             # Mobile HTML page loads with valid token
             r_page = client.get(f"/phone-gps?token={tok}")
-            assert r_page.status_code == 200 and "NetScope Phone GPS Sync" in r_page.text
+            assert r_page.status_code == 200 and "WireGlobe Phone GPS Sync" in r_page.text
 
             # Stop session cleans up token cleanly
             r_stop = client.post("/api/settings/home/phone-sync/stop")

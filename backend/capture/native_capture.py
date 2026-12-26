@@ -9,14 +9,14 @@ WITHOUT requiring Npcap (Windows) or libpcap/Scapy (Linux):
       * Microsoft-Windows-DNS-Client ETW ({1c95126e-7eea-49a9-a3fe-a378b03ddb4d})
         -> Live DNS domain -> IPv4/IPv6 answers straight from Windows DNS Client!
       * Privacy-First: Metadata-only kernel events — physically cannot read payloads, passwords, or messages.
-      * Zero drivers installed; tracing session stops cleanly the instant NetScope exits.
+      * Zero drivers installed; tracing session stops cleanly the instant WireGlobe exits.
   - Linux (when root or granted CAP_NET_RAW):
       * Built-in kernel socket.AF_PACKET (SOCK_RAW, ETH_P_ALL) — zero libpcap dependency!
       * Parses Ethernet (+ 802.1Q VLAN) -> IPv4/IPv6 -> TCP/UDP headers in pure Python.
       * Extracts live IPv4 + IPv6 UDP peers, exact bytes, RFC 1035 DNS A/AAAA/CNAME replies,
         and TLS ClientHello SNI hostnames.
 
-Gracefully returns active=False when run unprivileged so NetScope opens with zero UAC/sudo friction
+Gracefully returns active=False when run unprivileged so WireGlobe opens with zero UAC/sudo friction
 and lets the user opt in whenever they want live UDP game / QUIC tracking.
 """
 
@@ -443,7 +443,7 @@ def parse_ethernet_ip_frame(
 # 3. WINDOWS NATIVE ETW CONSUMER (ctypes -> advapi32.dll, ZERO NPCAP!)
 # =============================================================================
 
-_ETW_SESSION_NAME = "NetScope-Kernel-Net"
+_ETW_SESSION_NAME = "WireGlobe-Kernel-Net"
 
 if sys.platform == "win32":
     import ctypes
@@ -464,8 +464,8 @@ if sys.platform == "win32":
     _GUID_KERNEL_NETWORK = _make_guid(0x7DD42A49, 0x5329, 0x4832, (0x8D, 0xFD, 0x43, 0xD9, 0x79, 0x15, 0x3A, 0x88))
     # {1c95126e-7eea-49a9-a3fe-a378b03ddb4d} Microsoft-Windows-DNS-Client
     _GUID_DNS_CLIENT = _make_guid(0x1C95126E, 0x7EEA, 0x49A9, (0xA3, 0xFE, 0xA3, 0x78, 0xB0, 0x3D, 0xDB, 0x4D))
-    # Custom NetScope session GUID
-    _GUID_NETSCOPE_SESSION = _make_guid(0xA49C6F12, 0x8E43, 0x4C51, (0xB1, 0x9E, 0x2F, 0x7A, 0x51, 0x0C, 0x88, 0xE1))
+    # Custom WireGlobe session GUID
+    _GUID_WIREGLOBE_SESSION = _make_guid(0xA49C6F12, 0x8E43, 0x4C51, (0xB1, 0x9E, 0x2F, 0x7A, 0x51, 0x0C, 0x88, 0xE1))
 
     class _WNODE_HEADER(ctypes.Structure):
         _fields_ = [
@@ -652,7 +652,7 @@ if sys.platform == "win32":
         buf = ctypes.create_string_buffer(total_size)
         props = _EVENT_TRACE_PROPERTIES.from_buffer(buf)
         props.Wnode.BufferSize = total_size
-        props.Wnode.Guid = _GUID_NETSCOPE_SESSION
+        props.Wnode.Guid = _GUID_WIREGLOBE_SESSION
         props.Wnode.ClientContext = 1  # QPC
         props.Wnode.Flags = _WNODE_FLAG_TRACED_GUID
         props.BufferSize = 64  # KB
@@ -945,7 +945,7 @@ class NativeKernelCapture:
             finally:
                 self.active = False
 
-        self._thread = threading.Thread(target=_worker, name="netscope-windows-etw", daemon=True)
+        self._thread = threading.Thread(target=_worker, name="wireglobe-windows-etw", daemon=True)
         self._thread.start()
         return True
 
@@ -996,7 +996,7 @@ class NativeKernelCapture:
                 except Exception:
                     pass
 
-        self._thread = threading.Thread(target=_worker, name="netscope-linux-af-packet", daemon=True)
+        self._thread = threading.Thread(target=_worker, name="wireglobe-linux-af-packet", daemon=True)
         self._thread.start()
         return True
 
@@ -1198,13 +1198,13 @@ def request_elevated_relaunch(
 ) -> tuple[bool, str]:
     """
     Trigger a user-consented OS elevation prompt (Windows UAC 'runas' or Linux 'pkexec')
-    to relaunch NetScope with built-in kernel UDP capture. Never forces elevation at startup.
+    to relaunch WireGlobe with built-in kernel UDP capture. Never forces elevation at startup.
     Uses explicit safe CLI flags (`--host`, `--port`, `--wait-port`) so uvicorn flags are never forwarded
     and the elevated process cleanly reclaims the exact same port.
     Returns (launched, message).
     """
     if is_admin_user():
-        return False, "NetScope is already running with elevated privileges."
+        return False, "WireGlobe is already running with elevated privileges."
 
     plat = get_platform_name()
     is_frozen = getattr(sys, "frozen", False)
@@ -1240,7 +1240,7 @@ def request_elevated_relaunch(
         ret = shell32.ShellExecuteW(None, "runas", exe, params, cwd, 1)
         code = int(ret or 0)
         if code > 32:
-            return True, "Elevated NetScope launched with built-in Windows Kernel ETW (zero Npcap). Closing standard instance..."
+            return True, "Elevated WireGlobe launched with built-in Windows Kernel ETW (zero Npcap). Closing standard instance..."
         return False, "Administrator prompt was cancelled — staying safely in Standard Mode."
 
     if plat == "linux":

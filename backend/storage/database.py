@@ -1,4 +1,4 @@
-"""Async SQLite (WAL Mode) Recorder & Time-Sliced Replay Storage for NetScope."""
+"""Async SQLite (WAL Mode) Recorder & Time-Sliced Replay Storage for WireGlobe."""
 
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS traceroutes (
 """
 
 
-class NetScopeDatabase:
+class WireGlobeDatabase:
     """Handles SQLite WAL recording, session CRUD, and timeline replay retrieval."""
 
     def __init__(self, db_path: Path = DB_PATH) -> None:
@@ -73,6 +73,18 @@ class NetScopeDatabase:
 
     async def initialize(self) -> None:
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        # Preserve existing recorded sessions if upgrading from NetScope
+        if self.db_path.name == "wireglobe.db" and not self.db_path.exists():
+            legacy_db = self.db_path.with_name("netscope.db")
+            if legacy_db.exists():
+                for suffix in ("", "-wal", "-shm"):
+                    src = self.db_path.with_name(f"netscope.db{suffix}")
+                    dst = self.db_path.with_name(f"wireglobe.db{suffix}")
+                    if src.exists() and not dst.exists():
+                        try:
+                            src.replace(dst)
+                        except OSError:
+                            pass
         self._conn = await aiosqlite.connect(str(self.db_path))
         self._conn.row_factory = aiosqlite.Row
         await self._conn.execute("PRAGMA foreign_keys = ON;")
@@ -311,3 +323,7 @@ class NetScopeDatabase:
         cur = await self._conn.execute("SELECT COUNT(*) AS c FROM sessions WHERE is_demo = 1")
         row = await cur.fetchone()
         return bool(row and row["c"] > 0)
+
+
+# Backwards-compatible alias
+NetScopeDatabase = WireGlobeDatabase

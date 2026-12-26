@@ -169,7 +169,7 @@ class ScapySniffer:
         try:
             from scapy.all import conf  # noqa: F401
             if sys.platform == "win32" and not getattr(conf, "use_pcap", False):
-                # Re-enable libpcap provider if Npcap was installed while NetScope was running
+                # Re-enable libpcap provider if Npcap was installed while WireGlobe was running
                 try:
                     conf.use_pcap = True
                 except Exception:
@@ -329,7 +329,7 @@ class ScapySniffer:
                 self.error_reason = str(exc)
                 ready_event.set()
 
-        self._thread = threading.Thread(target=_worker, name="netscope-scapy-sniffer", daemon=True)
+        self._thread = threading.Thread(target=_worker, name="wireglobe-scapy-sniffer", daemon=True)
         self._thread.start()
         ready_event.wait(timeout=2.0)
         return self.active

@@ -1,0 +1,36 @@
+[project]
+name = "wireglobe"
+version = "1.0.0"
+description = "Real-time 3D globe network traffic, submarine cable, and privacy inspector"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "websockets>=13.0",
+    "psutil>=6.1.0",
+    "scapy>=2.6.0",
+    "geoip2>=4.8.0",
+    "aiosqlite>=0.20.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
+    "pywebview>=5.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+wireglobe = "backend.main:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-p no:cacheprovider"

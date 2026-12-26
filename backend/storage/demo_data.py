@@ -1,6 +1,6 @@
 """
 Realistic Classroom & Offline Demo Traffic Simulator + Seed Replay Session Generator.
-Allows demonstrating NetScope's full 3D arcs, tracker detection, submarine cable alignment,
+Allows demonstrating WireGlobe's full 3D arcs, tracker detection, submarine cable alignment,
 streaming traceroute, and SQLite timeline replay even in an offline classroom environment.
 """
 

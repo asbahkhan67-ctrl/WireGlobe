@@ -1,5 +1,5 @@
 """
-Global Physical Ground Stations Registry for NetScope.
+Global Physical Ground Stations Registry for WireGlobe.
 Unifies three real internet ground-infrastructure layers:
   1. Submarine Cable Landing Stations (CLS) — enriched live with actual TeleGeography cables landing nearby
   2. Major Internet Exchange Points & Regional Carrier Gateways (IXPs)

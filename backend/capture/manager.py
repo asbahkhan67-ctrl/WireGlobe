@@ -1,5 +1,5 @@
 """
-NetScope Capture & Flow Orchestrator.
+WireGlobe Capture & Flow Orchestrator.
 Unifies psutil socket polling, Scapy DNS/TLS-SNI sniffing, OS DNS cache fallback,
 offline GeoIP/ASN lookup, Disconnect.me classification, and live delta streaming.
 """

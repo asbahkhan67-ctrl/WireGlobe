@@ -1,14 +1,14 @@
 """
 Optional Short-Lived Phone GPS Sync Helper (Zero Extra Dependencies).
 Lets a USB-tethered or LAN-connected smartphone push a real +/-5 m hardware GNSS fix
-into NetScope using a one-time 128-bit cryptographic token (120-second TTL, auto-revoked
+into WireGlobe using a one-time 128-bit cryptographic token (120-second TTL, auto-revoked
 immediately after receiving one fix).
 
 Transport priority:
   1. `adb reverse tcp:<port> tcp:<port>` -> `http://localhost:<port>/phone-gps?token=...`
      (Android USB debug bridge; `localhost` is a browser Secure Context so GPS works with zero cert warnings!)
   2. Ephemeral isolated local HTTPS server (`openssl` self-signed temp cert on LAN/tether IP)
-     serving ONLY `/phone-gps` and `/submit` (strictly isolated from NetScope's 127.0.0.1 FastAPI server).
+     serving ONLY `/phone-gps` and `/submit` (strictly isolated from WireGlobe's 127.0.0.1 FastAPI server).
   3. Graceful guidance for universal 5-second Google Maps Share Link paste when neither `adb` nor `openssl` is installed.
 """
 
@@ -45,14 +45,14 @@ def _detect_local_lan_ip() -> str:
 
 
 def build_phone_gps_html(token: str, submit_path: str = "/api/settings/home/phone-sync/submit") -> str:
-    """Minimal, self-contained mobile HTML page that reads hardware GNSS and posts 1 fix back to NetScope."""
+    """Minimal, self-contained mobile HTML page that reads hardware GNSS and posts 1 fix back to WireGlobe."""
     safe_tok = token.replace('"', "").replace("'", "")
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>NetScope — Phone GPS Sync</title>
+  <title>WireGlobe — Phone GPS Sync</title>
   <style>
     body {{ font-family: system-ui, -apple-system, sans-serif; background: #030712; color: #e2e8f0;
            margin: 0; padding: 24px; display: flex; min-height: 100vh; align-items: center; justify-content: center; }}
@@ -69,8 +69,8 @@ def build_phone_gps_html(token: str, submit_path: str = "/api/settings/home/phon
 </head>
 <body>
   <div class="card">
-    <h1>NetScope Phone GPS Sync</h1>
-    <p>Tap below to share your phone's exact GPS coordinates once with NetScope on your PC. This link expires automatically after one fix.</p>
+    <h1>WireGlobe Phone GPS Sync</h1>
+    <p>Tap below to share your phone's exact GPS coordinates once with WireGlobe on your PC. This link expires automatically after one fix.</p>
     <button id="btn" onclick="startFix()">Share Exact GPS Location</button>
     <div id="status">Ready. Waiting for tap...</div>
   </div>
@@ -221,7 +221,7 @@ class PhoneGpsSyncManager:
         openssl = shutil.which("openssl")
         if not openssl or lan_ip == "127.0.0.1":
             return None
-        tmpdir = tempfile.TemporaryDirectory(prefix="netscope_gps_")
+        tmpdir = tempfile.TemporaryDirectory(prefix="wireglobe_gps_")
         cert_path = Path(tmpdir.name) / "cert.pem"
         key_path = Path(tmpdir.name) / "key.pem"
         try:
@@ -312,7 +312,7 @@ class PhoneGpsSyncManager:
             with self._lock:
                 self._ephemeral_httpd = httpd
                 self._ephemeral_tmpdir = tmpdir
-            threading.Thread(target=httpd.serve_forever, name="netscope-phone-gps", daemon=True).start()
+            threading.Thread(target=httpd.serve_forever, name="wireglobe-phone-gps", daemon=True).start()
             # Auto-shutdown timer after 125 s
             threading.Timer(125.0, self.stop).start()
             return f"https://{lan_ip}:{eph_port}/phone-gps?token={token}"

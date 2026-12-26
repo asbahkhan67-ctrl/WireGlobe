@@ -5,7 +5,7 @@ import { InspectorDrawer, type DrawerTab } from './components/InspectorDrawer';
 import { MapControls } from './components/MapControls';
 import { TimelineBar } from './components/TimelineBar';
 import { TopHudBar } from './components/TopHudBar';
-import { useNetScope } from './hooks/useNetScope';
+import { useWireGlobe } from './hooks/useWireGlobe';
 import {
   cableRouteKey,
   satelliteRouteKey,
@@ -35,7 +35,7 @@ const MAIN_APP_CATEGORIES = new Set<AppCategoryType>([
 ]);
 
 export default function App() {
-  const ns = useNetScope();
+  const ns = useWireGlobe();
   const globeRef = useRef<GlobeCanvasHandle | null>(null);
 
   // Map & visual state — default to Live Solar Day/Night Earth + Live Auto Real Transport!

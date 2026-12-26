@@ -1,4 +1,4 @@
-"""Automated end-to-end verification of NetScope backend APIs and WebSocket stream."""
+"""Automated end-to-end verification of WireGlobe backend APIs and WebSocket stream."""
 
 from __future__ import annotations
 

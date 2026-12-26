@@ -1,4 +1,4 @@
-"""Pydantic data models for NetScope telemetry, traceroutes, privacy, and replay."""
+"""Pydantic data models for WireGlobe telemetry, traceroutes, privacy, and replay."""
 
 from __future__ import annotations
 

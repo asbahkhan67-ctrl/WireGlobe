@@ -106,7 +106,7 @@ def test_native_capture_preserves_inbound_dpc_bytes_and_isolates_apps():
 
 
 def test_self_pid_tree_excluded_from_native_capture():
-    """NetScope's own PID and child renderers MUST be excluded from kernel capture."""
+    """WireGlobe's own PID and child renderers MUST be excluded from kernel capture."""
     cap = NativeKernelCapture()
     self_pid = os.getpid()
     assert self_pid in get_self_pid_tree()

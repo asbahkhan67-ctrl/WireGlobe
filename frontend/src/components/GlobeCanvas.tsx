@@ -234,7 +234,7 @@ function stationTypeLabel(t: GroundStation['station_type']): string {
 function buildUnifiedGlobeStyle(): maplibregl.StyleSpecification {
   return {
     version: 8,
-    name: 'NetScope Zoom Earth Unified',
+    name: 'WireGlobe Zoom Earth Unified',
     projection: { type: 'globe' },
     sky: {
       'sky-color': '#040a18',
@@ -1829,7 +1829,7 @@ export const GlobeCanvas = forwardRef<GlobeCanvasHandle, GlobeCanvasProps>(
         const hop = pin.primaryHop;
         const isMulti = pin.hops.length > 1;
         const el = document.createElement('div');
-        el.className = 'netscope-hop-pin';
+        el.className = 'wireglobe-hop-pin';
         el.style.cssText = `
           min-width: ${isMulti ? '28px' : '22px'};
           height: 22px;
