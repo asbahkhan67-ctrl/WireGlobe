@@ -22,6 +22,7 @@ frontend/*.tsbuildinfo
 data/
 .env
 .env.*
+!.env.example
 *.log
 
 # Compiled executable & PyInstaller build artifacts
