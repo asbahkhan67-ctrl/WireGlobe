@@ -73,18 +73,18 @@
 /* Hide MapLibre attribution clutter neatly while keeping small unobtrusive corner badge */
 .maplibregl-ctrl-bottom-left,
 .maplibregl-ctrl-bottom-right {
-  opacity: 0.45;
+  opacity: 0.68;
   transition: opacity 0.2s ease;
 }
 
 .maplibregl-ctrl-bottom-left:hover,
 .maplibregl-ctrl-bottom-right:hover {
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .maplibregl-ctrl-attrib {
-  background: rgba(5, 10, 22, 0.55) !important;
-  color: #94a3b8 !important;
+  background: rgba(5, 10, 22, 0.72) !important;
+  color: #cbd5e1 !important;
   font-size: 10px !important;
   border-radius: 6px !important;
   margin-right: 54px !important;

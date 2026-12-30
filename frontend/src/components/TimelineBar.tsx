@@ -71,10 +71,18 @@ export function TimelineBar({
   const maxFlowsInReplay = Math.max(1, ...replayFrames.map((f) => f.flow_count));
 
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 max-w-[calc(100vw-220px)]">
+    <div
+      className={`fixed bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 max-w-[calc(100vw-220px)] ${
+        sessionsOpen ? 'z-40' : 'z-30'
+      }`}
+    >
       {/* Recorded SQLite Sessions Popover */}
       {sessionsOpen && (
-        <div className="hud-glass rounded-2xl p-3 w-[380px] max-w-[92vw] space-y-2">
+        <div
+          role="dialog"
+          aria-label="SQLite Recorded Sessions"
+          className="bg-slate-950/95 backdrop-blur-xl border border-slate-700/70 rounded-2xl p-3 w-[430px] max-w-[92vw] space-y-2 shadow-2xl"
+        >
           <div className="flex items-center justify-between">
             <div className="text-xs font-semibold text-white flex items-center gap-1.5">
               <History className="w-3.5 h-3.5 text-sky-300" />
@@ -82,6 +90,7 @@ export function TimelineBar({
             </div>
             <button
               onClick={() => setSessionsOpen(false)}
+              aria-label="Close recorded sessions"
               className="p-1 text-slate-400 hover:text-white cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
@@ -111,7 +120,7 @@ export function TimelineBar({
                     className="flex-1 text-left min-w-0 overflow-hidden cursor-pointer"
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
-                      <span className="text-xs font-semibold text-slate-100 truncate">
+                      <span className="text-xs font-semibold text-slate-100 leading-snug">
                         {s.name}
                       </span>
                       {s.is_demo && (
@@ -247,7 +256,8 @@ export function TimelineBar({
                   onSetReplayPlaying(false);
                   onSetReplayIndex(Number(e.target.value));
                 }}
-                className="w-full h-1 accent-amber-400 cursor-pointer"
+                aria-label="Replay frame timeline"
+                className="w-full h-1.5 mt-0.5 accent-amber-400 cursor-pointer"
               />
             </div>
 

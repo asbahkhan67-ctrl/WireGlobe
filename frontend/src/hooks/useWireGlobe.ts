@@ -275,10 +275,16 @@ export function useWireGlobe() {
 
   const displayedHome = useMemo<HomeLocation>(() => {
     if (replaySession) {
+      const cc =
+        replaySession.home_country_code && replaySession.home_country_code !== 'XX'
+          ? replaySession.home_country_code
+          : replaySession.home_city === home.city
+            ? home.country_code
+            : 'XX';
       return {
         city: replaySession.home_city,
-        country: replaySession.home_country || '',
-        country_code: replaySession.home_country_code || 'XX',
+        country: replaySession.home_country || (replaySession.home_city === home.city ? home.country : ''),
+        country_code: cc,
         lat: replaySession.home_lat,
         lng: replaySession.home_lng,
         public_ip: '',

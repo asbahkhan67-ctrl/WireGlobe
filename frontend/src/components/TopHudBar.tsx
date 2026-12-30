@@ -216,7 +216,7 @@ export function TopHudBar({
       </div>
 
       {/* Center Omnibox Search, Focus Mode & Quick Filter Bar */}
-      <div className="pointer-events-auto hud-glass rounded-2xl px-2 py-1.5 flex items-center gap-1.5 min-w-0">
+      <div className="pointer-events-auto hud-glass rounded-2xl px-1.5 py-1.5 flex items-center gap-1 min-w-0">
         {/* Clean Focus Switcher: Main Apps vs Active Data vs All Background */}
         <div
           className="flex items-center bg-slate-900/70 rounded-xl p-0.5 border border-slate-800 shrink-0"
@@ -248,7 +248,7 @@ export function TopHudBar({
               key={mode.id}
               onClick={() => onFocusModeChange(mode.id)}
               title={mode.tip}
-              className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer border ${
+              className={`px-1.5 xl:px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer border ${
                 focusMode === mode.id
                   ? mode.active
                   : 'text-slate-400 hover:text-slate-200 border-transparent'
@@ -266,7 +266,7 @@ export function TopHudBar({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search..."
-            className="w-24 md:w-28 xl:w-32 2xl:w-44 bg-slate-900/70 border border-slate-700/60 focus:border-sky-400/70 rounded-xl pl-8 pr-6 py-1.5 text-xs text-slate-100 placeholder-slate-400 outline-none transition-colors"
+            className="w-16 lg:w-20 xl:w-24 2xl:w-40 bg-slate-900/70 border border-slate-700/60 focus:border-sky-400/70 rounded-xl pl-7 pr-5 py-1.5 text-xs text-slate-100 placeholder-slate-400 outline-none transition-colors"
           />
           {searchQuery && (
             <button
@@ -311,7 +311,16 @@ export function TopHudBar({
             <button
               key={p.id}
               onClick={() => onProtocolFilterChange(p.id)}
-              className={`px-1.5 lg:px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer border flex items-center gap-1 ${
+              title={
+                p.id === 'UDP' && !fullCaptureActive && (status?.udp_sockets_hidden ?? 0) > 0
+                  ? `UDP flows (${udpCount} visible; ${status?.udp_sockets_hidden} restricted in non-Admin mode — unlock in Settings)`
+                  : p.id === 'UDP'
+                    ? 'Filter to UDP packets & open calm UDP Monitor'
+                    : p.id === 'TCP'
+                      ? 'Filter to TCP streams'
+                      : 'Show all TCP & UDP protocols'
+              }
+              className={`px-1.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer border flex items-center gap-1 ${
                 protocolFilter === p.id
                   ? p.active
                   : 'text-slate-400 hover:text-slate-200 border-transparent'
@@ -338,7 +347,7 @@ export function TopHudBar({
             <button
               key={pill.id}
               onClick={() => onCategoryChange(pill.id)}
-              className={`px-1.5 lg:px-2 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`px-1.5 py-1 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
                 categoryFilter === pill.id
                   ? pill.active
                   : 'text-slate-400 hover:text-slate-200'
@@ -393,7 +402,7 @@ export function TopHudBar({
               onAppFilterChange('');
               onCountryFilterChange('');
             }}
-            className="px-2 py-1 text-[11px] text-amber-300 hover:text-amber-200 cursor-pointer shrink-0"
+            className="px-1.5 py-1 text-[11px] text-amber-300 hover:text-amber-200 cursor-pointer shrink-0"
             title="Reset all filters"
           >
             Reset
@@ -402,7 +411,7 @@ export function TopHudBar({
       </div>
 
       {/* Right Action Cluster: UDP Diagnostics Chip, Privacy Grade, Demo Mode, Inspector Toggle, Settings */}
-      <div className="pointer-events-auto hud-glass rounded-2xl px-2 py-1.5 flex items-center gap-1.5 shrink-0">
+      <div className="pointer-events-auto hud-glass rounded-2xl px-1.5 py-1.5 flex items-center gap-1 shrink-0">
         {!isReplayMode &&
           !status?.demo_mode &&
           !fullCaptureActive &&
@@ -419,7 +428,7 @@ export function TopHudBar({
 
         <button
           onClick={onOpenPrivacy}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer hover:brightness-110 ${gradeColor(privacy.overall_grade)}`}
+          className={`flex items-center gap-1 px-2 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer hover:brightness-110 ${gradeColor(privacy.overall_grade)}`}
           title="Open Website & App Privacy Scorecard"
         >
           {privacy.tracker_flows > 0 ? (
@@ -434,12 +443,12 @@ export function TopHudBar({
         {!isReplayMode && (
           <button
             onClick={onToggleDemo}
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            className={`flex items-center gap-1 px-2 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
               status?.demo_mode
                 ? 'bg-violet-500/25 text-violet-200 border-violet-400/40'
                 : 'bg-slate-900/60 text-slate-300 border-slate-700/60 hover:text-white hover:border-slate-500/70'
             }`}
-            title="Switch between Live Computer Capture and Classroom Demo Traffic"
+            title="Switch between live machine capture and simulated global demo traffic"
           >
             <PlayCircle className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{status?.demo_mode ? 'Exit Demo' : 'Demo'}</span>
@@ -448,7 +457,7 @@ export function TopHudBar({
 
         <button
           onClick={onToggleDrawer}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+          className={`flex items-center gap-1 px-2 py-1.5 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
             drawerOpen
               ? 'bg-sky-500/25 text-sky-200 border-sky-400/40'
               : 'bg-slate-900/60 text-slate-300 border-slate-700/60 hover:text-white'
@@ -461,7 +470,7 @@ export function TopHudBar({
 
         <button
           onClick={onOpenSettings}
-          className="hidden xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/60 text-slate-200 border border-slate-700/60 hover:text-white hover:border-sky-400/50 transition-colors cursor-pointer text-xs max-w-[140px]"
+          className="hidden xl:flex items-center gap-1.5 px-2 py-1.5 rounded-xl bg-slate-900/60 text-slate-200 border border-slate-700/60 hover:text-white hover:border-sky-400/50 transition-colors cursor-pointer text-xs max-w-[175px]"
           title={`Origin: ${home.city}, ${home.country}${home.isp ? ` (${home.isp})` : ''} — Click to auto-detect or pick anywhere on Earth`}
         >
           <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" />

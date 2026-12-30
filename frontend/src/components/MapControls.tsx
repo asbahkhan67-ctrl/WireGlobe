@@ -69,7 +69,7 @@ const MAP_STYLES: { id: BaseMapStyle; label: string; desc: string; swatch: strin
   {
     id: 'live',
     label: 'Live Day & Night',
-    desc: 'Real-time Sun daylight + NASA night lights',
+    desc: 'Real-time Sun daylight & NASA lights',
     swatch: 'from-sky-400 via-amber-400/75 to-[#020617]',
   },
   {
@@ -81,7 +81,7 @@ const MAP_STYLES: { id: BaseMapStyle; label: string; desc: string; swatch: strin
   {
     id: 'dark',
     label: 'Night Earth',
-    desc: 'NASA Black Marble lights + dark atlas',
+    desc: 'NASA Black Marble & dark atlas',
     swatch: 'from-[#020617] via-amber-500/40 to-indigo-950',
   },
   {
@@ -302,7 +302,7 @@ export function MapControls({
           })}
         </div>
 
-        <div className="pointer-events-auto hud-glass-subtle rounded-xl px-2.5 py-1.5 hidden sm:flex items-center gap-2.5 text-[11px] text-slate-300">
+        <div className="pointer-events-auto hud-glass-subtle rounded-xl px-2.5 py-1.5 hidden sm:flex flex-wrap items-center gap-x-2 gap-y-1 max-w-[390px] xl:max-w-[430px] 2xl:max-w-none text-[10.5px] text-slate-300">
           <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#10b981]" />
             Normal
@@ -340,8 +340,8 @@ export function MapControls({
               title="Yellow: ISS/Tiangong · Violet: Starlink LEO · Sky: OneWeb · Orange: GEO Comms · Green: GPS"
             >
               <span className="w-2 h-2 rounded-full bg-violet-400 shadow-[0_0_8px_#a78bfa]" />
-              Sats ({satelliteCount}{overheadSatelliteCount > 0 ? ` · ${overheadSatelliteCount} overhead` : ''})
-              <span className="hidden xl:inline-flex items-center gap-1 text-[10px] text-slate-400 ml-0.5">
+              Sats ({satelliteCount}{overheadSatelliteCount > 0 ? ` · ${overheadSatelliteCount} live` : ''})
+              <span className="hidden 2xl:inline-flex items-center gap-1 text-[10px] text-slate-400 ml-0.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-yellow-400" />ISS
                 <span className="w-1.5 h-1.5 rounded-full bg-violet-400 ml-0.5" />Starlink
                 <span className="w-1.5 h-1.5 rounded-full bg-orange-400 ml-0.5" />GEO
@@ -358,7 +358,7 @@ export function MapControls({
         }`}
       >
         {styleMenuOpen && (
-          <div className="hud-glass rounded-2xl p-2 w-56 space-y-1 mb-1">
+          <div className="hud-glass rounded-2xl p-2 w-64 space-y-1 mb-1">
             <div className="px-2 py-1 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
               Map Imagery Layer
             </div>

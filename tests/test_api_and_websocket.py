@@ -88,6 +88,10 @@ def test_security_boundaries_and_websocket_init_includes_udp_events():
     with _make_client() as client:
         # Path traversal & API spoofing rejected
         assert client.get("/api/nonexistent").status_code == 404
+        # Built SPA index.html (when present) must disable stale browser caching
+        root_resp = client.get("/")
+        if root_resp.status_code == 200 and "text/html" in root_resp.headers.get("content-type", ""):
+            assert "no-cache" in root_resp.headers.get("cache-control", "").lower()
         assert client.post("/api/traceroute", json={"target_ip": "-h 1.1.1.1"}).status_code == 422
         assert client.post("/api/traceroute", json={"target_ip": "127.0.0.1"}).status_code == 422
 

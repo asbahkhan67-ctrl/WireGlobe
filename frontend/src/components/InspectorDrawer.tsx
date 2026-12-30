@@ -200,6 +200,14 @@ export function InspectorDrawer({
   const [hoverLocked, setHoverLocked] = useState(false);
   const lastSortTsRef = useRef<number>(0);
   const lockedOrderRef = useRef<Map<string, number>>(new Map());
+  const bodyScrollRef = useRef<HTMLDivElement | null>(null);
+
+  // Reset scroll position to top whenever switching Inspector tabs or inspecting a new flow
+  useEffect(() => {
+    if (bodyScrollRef.current) {
+      bodyScrollRef.current.scrollTop = 0;
+    }
+  }, [activeTab, selectedFlow?.flow_id]);
 
   // Dedicated UDP Interface Controls: Freeze Feed, Hold Window (30s / 60s / Session), By Sender / Recent Feed
   const [udpViewMode, setUdpViewMode] = useState<'senders' | 'feed'>('senders');
@@ -503,7 +511,7 @@ export function InspectorDrawer({
       </div>
 
       {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5">
+      <div ref={bodyScrollRef} className="flex-1 overflow-y-auto p-3.5 space-y-3.5">
         {/* TAB 1: INSPECT SELECTED FLOW + GROUND STATIONS + STREAMING TRACEROUTE */}
         {activeTab === 'inspect' && (
           <>
@@ -855,7 +863,7 @@ export function InspectorDrawer({
                                 : 'Estimated Subsea Corridor (TeleGeography)'}
                             </span>
                           </div>
-                          <span className="font-mono-tech text-[10px] text-cyan-200/80">
+                          <span className="font-mono-tech text-[10px] text-cyan-200/80 shrink-0 whitespace-nowrap">
                             {formatDistance(selectedCableRoute.fiber_km)} · ~{selectedCableRoute.min_fiber_rtt_ms} ms
                           </span>
                         </div>
@@ -1012,7 +1020,7 @@ export function InspectorDrawer({
                                 </div>
                                 <div className="shrink-0 font-mono-tech text-[10px] flex items-center gap-1.5">
                                   {hop.latency_delta_ms !== null && hop.latency_delta_ms >= 20 && (
-                                    <span className="text-amber-300">+{hop.latency_delta_ms}ms</span>
+                                    <span className="text-amber-300">+{hop.latency_delta_ms} ms</span>
                                   )}
                                   <span className="text-emerald-300">
                                     {hop.rtt_ms !== null ? `${hop.rtt_ms} ms` : '—'}
@@ -1034,7 +1042,7 @@ export function InspectorDrawer({
                                         </>
                                       )}
                                     </span>
-                                    <span className="text-slate-400 truncate max-w-[125px]">
+                                    <span className="text-slate-400 truncate max-w-[145px]">
                                       {hop.org_name || hop.hostname}
                                     </span>
                                   </div>
@@ -1887,7 +1895,8 @@ export function InspectorDrawer({
                   </div>
                   <div className="flex items-center justify-between text-[10px] text-slate-400">
                     <span>
-                      {app.active_flows} active · {app.countries.length} countries
+                      {app.active_flows} active · {app.countries.length}{' '}
+                      {app.countries.length === 1 ? 'country' : 'countries'}
                     </span>
                     <span className={app.tracker_count > 0 ? 'text-rose-400 font-medium' : 'text-emerald-400'}>
                       {app.tracker_count} tracker{app.tracker_count === 1 ? '' : 's'}
@@ -1901,9 +1910,13 @@ export function InspectorDrawer({
               <div className="space-y-2">
                 <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
                   <Globe className="w-3 h-3" />
-                  Websites & Services ({privacy.sites.length})
+                  Websites &amp; Services (
+                  {privacy.sites.length > 20
+                    ? `Top 20 of ${privacy.sites.length}`
+                    : privacy.sites.length}
+                  )
                 </div>
-                {privacy.sites.slice(0, 15).map((site) => (
+                {privacy.sites.slice(0, 20).map((site) => (
                   <div
                     key={site.site}
                     className="rounded-lg bg-slate-900/50 border border-slate-800/70 px-2.5 py-2 flex items-center justify-between gap-2 text-[11px]"
@@ -1912,7 +1925,7 @@ export function InspectorDrawer({
                       <div className="text-slate-100 font-medium truncate">{site.site}</div>
                       <div className="text-[10px] text-slate-400 truncate">
                         {site.tracker_count > 0
-                          ? `${site.tracker_count} associated trackers`
+                          ? `${site.tracker_count} associated tracker${site.tracker_count === 1 ? '' : 's'}`
                           : 'No trackers detected'}
                       </div>
                     </div>

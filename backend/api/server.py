@@ -649,6 +649,8 @@ if FRONTEND_DIST_DIR.exists() and (FRONTEND_DIST_DIR / "index.html").exists():
     if assets_dir.exists():
         app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
 
+    _NO_CACHE_HEADERS = {"Cache-Control": "no-cache, no-store, must-revalidate"}
+
     @app.get("/{full_path:path}")
     async def serve_spa(full_path: str):
         if "\x00" in full_path or full_path == "api" or full_path.startswith("api/"):
@@ -657,7 +659,8 @@ if FRONTEND_DIST_DIR.exists() and (FRONTEND_DIST_DIR / "index.html").exists():
             try:
                 candidate = (dist_root / full_path).resolve()
             except (OSError, ValueError):
-                return FileResponse(str(dist_root / "index.html"))
+                return FileResponse(str(dist_root / "index.html"), headers=_NO_CACHE_HEADERS)
             if candidate.is_relative_to(dist_root) and candidate.is_file():
-                return FileResponse(str(candidate))
-        return FileResponse(str(dist_root / "index.html"))
+                hdrs = _NO_CACHE_HEADERS if candidate.name == "index.html" else None
+                return FileResponse(str(candidate), headers=hdrs)
+        return FileResponse(str(dist_root / "index.html"), headers=_NO_CACHE_HEADERS)

@@ -99,8 +99,8 @@ export function HomeSettingsModal({
   const [city, setCity] = useState(home.city);
   const [country, setCountry] = useState(home.country);
   const [cc, setCc] = useState(home.country_code);
-  const [lat, setLat] = useState(String(home.lat));
-  const [lng, setLng] = useState(String(home.lng));
+  const [lat, setLat] = useState(home.lat.toFixed(4));
+  const [lng, setLng] = useState(home.lng.toFixed(4));
   const [autoDetect, setAutoDetect] = useState(home.auto_detect);
   const [saving, setSaving] = useState(false);
   const [detecting, setDetecting] = useState(false);
@@ -165,8 +165,8 @@ export function HomeSettingsModal({
       setCity(home.city);
       setCountry(home.country);
       setCc(home.country_code);
-      setLat(String(home.lat));
-      setLng(String(home.lng));
+      setLat(home.lat.toFixed(4));
+      setLng(home.lng.toFixed(4));
       setAutoDetect(home.auto_detect);
     }
   }, [open, home.city, home.country, home.country_code, home.lat, home.lng, home.auto_detect]);
@@ -374,14 +374,20 @@ export function HomeSettingsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="hud-glass rounded-2xl w-full max-w-xl overflow-hidden">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Origin Location & Real-Time Engine Diagnostics"
+        className="hud-glass rounded-2xl w-full max-w-xl overflow-hidden"
+      >
         <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
           <div className="font-display font-semibold text-white text-sm flex items-center gap-2">
             <MapPin className="w-4 h-4 text-sky-400" />
-            Origin Location & Real-Time Engine Diagnostics
+            Origin Location &amp; Real-Time Engine Diagnostics
           </div>
           <button
             onClick={onClose}
+            aria-label="Close settings"
             className="p-1 text-slate-400 hover:text-white cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -601,7 +607,7 @@ export function HomeSettingsModal({
               </div>
               <span className="text-[10px] text-slate-400">Tip: Right-click globe anytime</span>
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-4 gap-1.5">
               {PRESETS.map((p) => (
                 <button
                   key={p.city}
@@ -609,12 +615,12 @@ export function HomeSettingsModal({
                     setCity(p.city);
                     setCountry(p.country);
                     setCc(p.cc);
-                    setLat(String(p.lat));
-                    setLng(String(p.lng));
+                    setLat(p.lat.toFixed(4));
+                    setLng(p.lng.toFixed(4));
                     setAutoDetect(false);
                     setCoordsEdited(true);
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-slate-900/80 hover:bg-sky-500/20 border border-slate-700/70 hover:border-sky-400/50 text-xs text-slate-200 cursor-pointer"
+                  className="px-2 py-1 rounded-lg bg-slate-900/80 hover:bg-sky-500/20 border border-slate-700/70 hover:border-sky-400/50 text-xs text-slate-200 cursor-pointer truncate"
                 >
                   {p.city}
                 </button>
@@ -675,9 +681,9 @@ export function HomeSettingsModal({
                 type="checkbox"
                 checked={autoDetect}
                 onChange={(e) => setAutoDetect(e.target.checked)}
-                className="rounded border-slate-600 bg-slate-900 text-sky-500"
+                className="rounded border-slate-600 bg-slate-900 accent-sky-500 [color-scheme:dark]"
               />
-              <span>Auto-update origin automatically if my Internet IP / VPN changes</span>
+              <span>Auto-update origin if my Internet IP or VPN changes</span>
             </label>
 
             {onSaveGoogleGeoKey && (
@@ -753,7 +759,7 @@ export function HomeSettingsModal({
               >
                 {fullCaptureActive
                   ? 'Active (IPv4 + IPv6 + Exact Bytes)'
-                  : `${status?.udp_sockets_hidden ?? 0} active (restricted in non-Admin mode)`}
+                  : `${status?.udp_sockets_hidden ?? 0} active (requires elevation)`}
               </span>
 
               <span className="text-slate-400">Offline GeoIP City + ASN</span>
@@ -778,7 +784,7 @@ export function HomeSettingsModal({
 
               <span className="text-slate-400">TeleGeography Undersea Cables</span>
               <span className="text-cyan-300 font-mono-tech">
-                {status?.cable_count || 0} cables (BU-welded)
+                {status?.cable_count || 0} subsea cables
               </span>
 
               <span className="text-slate-400">Live Orbital Satellites</span>
@@ -916,7 +922,7 @@ export function HomeSettingsModal({
                 type="checkbox"
                 checked={Boolean(status?.passive_mode)}
                 onChange={(e) => onTogglePassiveMode(e.target.checked)}
-                className="rounded border-emerald-500/50 bg-slate-900 text-emerald-500"
+                className="rounded border-emerald-500/50 bg-slate-900 accent-emerald-500 [color-scheme:dark]"
               />
               <span>
                 <strong>Strict Passive Mode:</strong> disable optional outbound RTT, rDNS, TLS cert,
